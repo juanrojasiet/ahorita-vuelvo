@@ -47,10 +47,10 @@ export default function Screen() {
   return (
     <div className="screen" onDoubleClick={full}>
       {sign && <div className="screen-name">{sign.name}</div>}
-      <div key={i} className="screen-teaser">{TEASERS[i]}</div>
+      <div key={`t${i}`} className="screen-teaser">{TEASERS[i]}</div>
       <div className="screen-qr"><QR url={signUrl(slug!)} size={420} /></div>
       <div className="screen-hint">Escanea con la cámara de tu celular</div>
-      {ding > 0 && <div key={ding} className="screen-ding">🔔 ¡Mensaje nuevo!</div>}
+      {ding > 0 && <div key={`d${ding}`} className="screen-ding">🔔 ¡Mensaje nuevo!</div>}
       <div className="screen-foot">
         {sign && <span>👀 {sign.views} ya se enteraron</span>}
         <button className="screen-btn" onClick={full}>⛶ Pantalla completa</button>
