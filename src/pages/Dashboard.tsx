@@ -145,7 +145,7 @@ function Editor({ sign, favs, me, onSaved, onDeleted, reloadFavs }: {
           <div className="stats no-print">👀 {sign.views} vistas · {draft.visibility === 'public' ? '🌍 Público' : '👯 Solo amigos'}</div>
           <div className="row center no-print">
             <button className="btn ghost" onClick={() => window.print()}>🖨️ Imprimir QR</button>
-            <button className="btn ghost" onClick={() => navigator.clipboard.writeText(url)}>🔗 Copiar link</button>
+            <button className="btn ghost" onClick={() => navigator.clipboard?.writeText(url).catch(() => prompt('Copia el link:', url)) ?? prompt('Copia el link:', url)}>🔗 Copiar link</button>
           </div>
           <button className="link danger no-print" onClick={del}>Borrar letrero</button>
         </section>
