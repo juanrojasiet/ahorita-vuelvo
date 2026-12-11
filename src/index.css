@@ -78,3 +78,4 @@ form .row { margin-top: 16px; }
   .hero, .editor, .steps { grid-template-columns: 1fr; } .editor .col.side { order: -1; } .editor .col.side .panel { position: static; }
   .top { padding: 12px 16px; } .top nav { gap: 12px; font-size: 14px; }
 }
+.sticker-groups { max-height: 260px; overflow-y: auto; padding-right: 4px; } .group-name { font-size: 12px; color: var(--muted); font-weight: 700; margin: 8px 0 4px; }

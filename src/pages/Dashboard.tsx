@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Gate from './Gate'
 import { QR, SignCard } from '../components'
-import { COLORS, PRESETS, STICKERS, signUrl, supabase, type Favorite, type Profile, type Sign } from '../lib'
+import { COLORS, PRESETS, STICKER_GROUPS, signUrl, supabase, type Favorite, type Profile, type Sign } from '../lib'
 
 const MINUTES = [0, 5, 10, 15, 30, 60]
 
@@ -117,7 +117,10 @@ function Editor({ sign, favs, me, onSaved, onDeleted, reloadFavs }: {
           <label>Nombre del letrero<input value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></label>
           <label>Mensaje<textarea rows={3} maxLength={280} value={draft.message} onChange={e => setDraft({ ...draft, message: e.target.value })} /></label>
           <div className="label">Sticker</div>
-          <div className="stickers">{STICKERS.map(s => <button type="button" key={s} className={s === draft.sticker ? 'on' : ''} onClick={() => setDraft({ ...draft, sticker: s })}>{s}</button>)}</div>
+          <div className="sticker-groups">{Object.entries(STICKER_GROUPS).map(([g, list]) => (
+            <div key={g}><div className="group-name">{g}</div>
+              <div className="stickers">{list.map(s => <button type="button" key={s} className={s === draft.sticker ? 'on' : ''} onClick={() => setDraft({ ...draft, sticker: s })}>{s}</button>)}</div>
+            </div>))}</div>
           <div className="label">Color</div>
           <div className="colors">{COLORS.map(c => <button type="button" key={c} style={{ background: c }} className={c === draft.color ? 'on' : ''} onClick={() => setDraft({ ...draft, color: c })} />)}</div>
           <div className="label">Regreso en</div>

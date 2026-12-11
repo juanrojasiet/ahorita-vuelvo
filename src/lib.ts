@@ -37,7 +37,16 @@ export const PRESETS: Preset[] = [
   { kind: 'anuncio', sticker: '🐶', message: '¿Viste a este perrito? Se llama Firulais. Recompensa.' },
   { kind: 'anuncio', sticker: '🍰', message: 'Vendo pasteles por encargo. Pregunta por sabores.' },
 ]
-export const STICKERS = ['🚽', '💩', '📠', '☕', '🌮', '🍕', '😴', '🧘', '🏃', '🎉', '🏠', '🏢', '📞', '🔥', '🤫', '🐶', '🍰', '🦄', '🧻', '🚀']
+export const STICKER_GROUPS: Record<string, string[]> = {
+  'Baño': ['🚽', '💩', '🧻', '🚿', '🧼', '🪠', '😖', '💨'],
+  'Oficina': ['📠', '💻', '📞', '📊', '🖨️', '📎', '🗂️', '⌨️', '🧑‍💻', '📅', '🤯', '😵‍💫'],
+  'Comida': ['☕', '🌮', '🍕', '🍔', '🌯', '🥤', '🍩', '🍜', '🥑', '🍺', '🍰', '🌶️'],
+  'Estado': ['😴', '🧘', '🏃', '🤫', '🥵', '🤒', '🥳', '😎', '🫠', '🙃', '👻', '🤡', '🤖', '🦸'],
+  'Anuncios': ['🏠', '🏢', '🎉', '🎂', '🚗', '🛋️', '📦', '💸', '🔑', '📍', '🎁', '🛒'],
+  'Animales': ['🐶', '🐱', '🦄', '🐸', '🦖', '🐒', '🦥', '🐔', '🐙', '🦜'],
+  'Varios': ['🔥', '🚀', '⚡', '⭐', '❤️', '🌈', '💯', '⏰', '🚧', '🔒', '🎮', '⚽'],
+}
+export const STICKERS = Object.values(STICKER_GROUPS).flat()
 export const COLORS = ['#3ECF8E', '#FFB020', '#FF5A5F', '#7C5CFF', '#1FA2FF', '#111827']
 export const REACTIONS = ['😂', '👍', '❤️', '💩', '🔥', '😱'] as const
 
