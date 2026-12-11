@@ -80,3 +80,18 @@ form .row { margin-top: 16px; }
 }
 .sticker-groups { max-height: 260px; overflow-y: auto; padding-right: 4px; } .group-name { font-size: 12px; color: var(--muted); font-weight: 700; margin: 8px 0 4px; }
 .invite { display: flex; flex-direction: column; gap: 10px; align-items: center; width: 100%; } .invite-link { font-family: ui-monospace, monospace; font-size: 13px; background: #F6F1E7; padding: 8px 12px; border-radius: 10px; overflow-wrap: anywhere; }
+
+.preview-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.screen { position: fixed; inset: 0; background: radial-gradient(circle at 50% 30%, #2A2D36, #0E0F13); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5vh; text-align: center; padding: 3vh; cursor: default; }
+.screen-name { font-size: clamp(16px, 2.4vh, 26px); opacity: .6; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.screen-teaser { font-size: clamp(28px, 6vh, 64px); font-weight: 800; animation: pop .5s ease-out; }
+.screen-qr { background: #fff; padding: 2.5vh; border-radius: 28px; box-shadow: 0 0 60px rgba(62,207,142,.35); animation: glow 3s ease-in-out infinite; }
+.screen-qr .qr { width: min(52vh, 80vw); height: min(52vh, 80vw); display: block; }
+.screen-hint { font-size: clamp(16px, 2.6vh, 24px); opacity: .75; }
+.screen-ding { position: fixed; top: 4vh; background: #3ECF8E; color: #0E0F13; font-weight: 800; font-size: clamp(18px, 3vh, 30px); padding: 1.2vh 3vh; border-radius: 999px; animation: ding 4s ease-out forwards; }
+.screen-foot { position: fixed; bottom: 2.5vh; left: 3vh; right: 3vh; display: flex; justify-content: space-between; align-items: center; opacity: .7; font-weight: 600; }
+.screen-btn { background: rgba(255,255,255,.12); color: #fff; border: 0; padding: 8px 14px; border-radius: 999px; font: inherit; cursor: pointer; }
+:fullscreen .screen-btn { display: none; }
+@keyframes pop { from { transform: scale(.85); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+@keyframes glow { 0%,100% { box-shadow: 0 0 40px rgba(62,207,142,.25) } 50% { box-shadow: 0 0 90px rgba(62,207,142,.55) } }
+@keyframes ding { 0% { transform: translateY(-30px); opacity: 0 } 10%,80% { transform: translateY(0); opacity: 1 } 100% { opacity: 0 } }

@@ -141,11 +141,13 @@ function Editor({ sign, favs, me, onSaved, onDeleted, reloadFavs }: {
       <div className="col side">
         <section className="panel center printable">
           <div className="print-only print-title">{draft.sticker} Escanéame</div>
+          <div className="preview-label no-print">👁️ Vista previa: esto solo lo ve quien escanea</div>
           <SignCard sign={{ ...draft, owner_name: me.username }} />
           {flash && <div className="flash">{flash}</div>}
           <QR url={url} />
           <a className="url" href={url} target="_blank">{url.replace(/^https?:\/\//, '')}</a>
           <div className="stats no-print">👀 {sign.views} vistas · {draft.visibility === 'public' ? '🌍 Público' : '👯 Solo amigos'}</div>
+          <a className="btn big no-print" href={`/pantalla/${sign.slug}`} target="_blank">🖥️ Poner QR en mi pantalla</a>
           <div className="row center no-print">
             <button className="btn ghost" onClick={() => window.print()}>🖨️ Imprimir QR</button>
             <button className="btn ghost" onClick={() => navigator.clipboard?.writeText(url).catch(() => prompt('Copia el link:', url)) ?? prompt('Copia el link:', url)}>🔗 Copiar link</button>
