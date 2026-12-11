@@ -89,7 +89,7 @@ form .row { margin-top: 16px; }
 .screen-qr .qr { width: min(52vh, 80vw); height: min(52vh, 80vw); display: block; }
 .screen-hint { font-size: clamp(16px, 2.6vh, 24px); opacity: .75; }
 .screen-ding { position: fixed; top: 4vh; background: #3ECF8E; color: #0E0F13; font-weight: 800; font-size: clamp(18px, 3vh, 30px); padding: 1.2vh 3vh; border-radius: 999px; animation: ding 4s ease-out forwards; }
-.screen-foot { position: fixed; bottom: 2.5vh; left: 3vh; right: 3vh; display: flex; justify-content: space-between; align-items: center; opacity: .7; font-weight: 600; }
+.screen-foot { position: fixed; bottom: 2.5vh; left: 3vh; right: 3vh; display: flex; justify-content: flex-start; gap: 16px; align-items: center; opacity: .7; font-weight: 600; }
 .screen-btn { background: rgba(255,255,255,.12); color: #fff; border: 0; padding: 8px 14px; border-radius: 999px; font: inherit; cursor: pointer; }
 :fullscreen .screen-btn { display: none; }
 @keyframes pop { from { transform: scale(.85); opacity: 0 } to { transform: scale(1); opacity: 1 } }
