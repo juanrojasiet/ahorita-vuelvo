@@ -28,7 +28,8 @@ export default function SignView() {
       const { data } = await supabase.from('signs').select('*').eq('slug', slug!).maybeSingle()
       if (!data) return setState('hidden')
       setSign(data); setState('ok')
-      supabase.rpc('bump_view', { s: slug })
+      supabase.rpc('bump_view', { s: slug }).then(() => supabase.from('signs').select('views').eq('id', data.id).single()
+        .then(({ data: v }) => v && setSign(s => s && { ...s, views: Math.max(s.views, v.views) })))
       const [{ data: p }, { data: rs }] = await Promise.all([
         supabase.from('profiles').select('username').eq('id', data.owner).single(),
         supabase.from('reactions').select('emoji').eq('sign_id', data.id).limit(5000),

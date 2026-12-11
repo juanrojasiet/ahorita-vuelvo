@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# 🚽 Ahorita Vuelvo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Letreros QR que cambian en vivo.** Imprime un QR una vez y pégalo en tu monitor, puerta o cartel. Cambia el mensaje desde tu celular cuando quieras: *"Fui a mandar un fax 📠, regreso en 5 min"*. Quien lo escanea lo ve al instante, con sticker, cuenta regresiva y reacciones.
 
-Currently, two official plugins are available:
+Hecho en Supabase Builder Day (10 dic 2026).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funciones
+- Letreros con QR fijo y mensaje dinámico (Realtime: el cambio aparece sin recargar)
+- Mensajes predefinidos graciosos de oficina y anuncios (rento depa, fiesta, perrito perdido)
+- Frecuentes guardados por usuario ⭐
+- Cuenta regresiva "regreso en X min" que se burla cuando te tardas 😬
+- Visibilidad: 🌍 cualquiera con el QR (sin registro) o 👯 solo amigos registrados
+- Amigos por código o QR de invitación
+- Reacciones en vivo y contador de vistas
+- Imprimir QR
 
-## React Compiler
+## Supabase
+- **Database + RLS**: `profiles`, `signs`, `friendships`, `favorites`, `reactions` (ver `supabase/migrations`)
+- **Auth**: inicio de sesión anónimo (sin correo), con perfil de usuario
+- **Realtime**: `postgres_changes` en `signs` y `reactions`, respetando RLS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Correr local
+```bash
+npm i
+cp .env.example .env
+npm run dev
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
